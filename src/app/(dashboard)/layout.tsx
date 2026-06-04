@@ -21,9 +21,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     setIsClient(true);
   }, []);
 
-  if (isClient && !isAuthenticated) {
-    router.push('/login');
-    return null;
+  useEffect(() => {
+    if (isClient && !isAuthenticated) {
+      router.push('/login');
+    }
+  }, [isClient, isAuthenticated, router]);
+
+  if (!isClient || !isAuthenticated) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+      </div>
+    );
   }
 
   const navItems = [
